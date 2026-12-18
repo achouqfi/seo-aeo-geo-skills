@@ -20,9 +20,11 @@ Open-source agent skills for **SEO audits, answer engine optimization (AEO), gen
 
 ### Codex
 
-Clone this repository, then copy the desired skill folders into your project's discovery directory. Run these commands from the cloned repository, replacing `/path/to/your-project` with your project path.
+Clone this repository, then copy the desired skill folders into your project's discovery directory. Replace `/path/to/your-project` with your project path.
 
 ```sh
+git clone https://github.com/achouqfi/seo-aeo-geo-skills.git
+cd seo-aeo-geo-skills
 mkdir -p /path/to/your-project/.agents/skills
 cp -R skills/* /path/to/your-project/.agents/skills/
 ```
@@ -47,18 +49,18 @@ python3 /path/to/seo-aeo-geo-skills/scripts/install_project_skills.py .
 
 In Claude Code, invoke `/audit`, `/report`, or `/improve`. In Codex, invoke `$audit`, `$report`, or `$improve`, or open `/skills` and select a skill. Codex does not document arbitrary project skill names as standalone slash commands; typing `/audit` is not a portable Codex invocation. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills) and [Codex skills guide](https://learn.chatgpt.com/docs/build-skills).
 
-If installed through the Claude plugin instead, plugin skills are namespaced by the plugin name. The project-local installer above provides the short slash names.
+If you install the Claude Code plugin instead, its skills are namespaced by the plugin name, for example `/seo-aeo-geo-skills:audit`. The project installer above provides the short names.
 
 ### Claude Code
 
-From a Claude Code session, add the local marketplace using the absolute path to your clone.
+From a Claude Code session, add the marketplace from GitHub and install the plugin.
 
 ```text
-/plugin marketplace add /absolute/path/to/seo-aeo-geo-skills
+/plugin marketplace add achouqfi/seo-aeo-geo-skills
 /plugin install seo-aeo-geo-skills@seo-aeo-geo-skills
 ```
 
-After hosting the repository, you can use `/plugin marketplace add OWNER/REPOSITORY` instead. For a temporary local session, run `claude --plugin-dir /absolute/path/to/seo-aeo-geo-skills`.
+To use a local clone instead, run `/plugin marketplace add /absolute/path/to/seo-aeo-geo-skills`. For a temporary session, run `claude --plugin-dir /absolute/path/to/seo-aeo-geo-skills`.
 
 ## Example prompts
 
