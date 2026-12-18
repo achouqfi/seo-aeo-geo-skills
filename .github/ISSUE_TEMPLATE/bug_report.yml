@@ -1,0 +1,35 @@
+name: Bug report
+description: Report incorrect skill behavior or repository problems
+title: "[Bug] "
+labels: []
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or component
+      placeholder: seo-aeo-geo-audit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal prompt or example. Remove private information.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Agent and version

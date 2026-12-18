@@ -1,0 +1,14 @@
+{
+  "name": "seo-aeo-geo-skills",
+  "owner": {
+    "name": "SEO AEO GEO Skills contributors"
+  },
+  "plugins": [
+    {
+      "name": "seo-aeo-geo-skills",
+      "source": "./",
+      "description": "SEO, answer engine and generative search optimization skills."
+    }
+  ],
+  "description": "Reusable SEO, AEO and GEO skills."
+}

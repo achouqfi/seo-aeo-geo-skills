@@ -1,0 +1,44 @@
+{
+  "Organization": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://example.com/#organization",
+    "name": "Example Organization",
+    "url": "https://example.com/"
+  },
+  "Article": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Example article",
+    "datePublished": "2026-01-01",
+    "author": {
+      "@type": "Person",
+      "name": "Example Author"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://example.com/article"
+    }
+  },
+  "FAQPage": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the example?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This is an example answer."
+        }
+      }
+    ]
+  },
+  "Product": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Example Product",
+    "description": "Example product description.",
+    "url": "https://example.com/product"
+  }
+}
