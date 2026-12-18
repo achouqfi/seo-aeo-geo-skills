@@ -16,4 +16,6 @@ Improve the current project based on the user's requested issue, an existing aud
 5. Run the most relevant existing checks and report the result. Do not add tests unless requested. If a test or required check cannot run, state why.
 6. Report the files changed, what improved, how it was verified, and remaining limits. Ask before deploying, publishing, or making externally visible changes.
 
+For specialist fixes, follow the matching skill when it is installed: `technical-seo`, `core-web-vitals`, `meta-tags`, `sitemap-robots`, `schema-jsonld-generator`, `image-seo`, `internal-linking`, `on-page-seo`, `content-aeo-geo-optimizer`, `ai-search-visibility`, `international-seo`, `local-seo` or `ecommerce-seo`.
+
 Do not promise rankings, rich results, or AI citations. For a findings-only review without edits, use `/audit` in Claude Code or `$audit` in Codex.

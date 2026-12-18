@@ -7,8 +7,8 @@
     {
       "name": "seo-aeo-geo-skills",
       "source": "./",
-      "description": "SEO, answer engine and generative search optimization skills."
+      "description": "27 skills for SEO, AEO and GEO: technical audits, Core Web Vitals, metadata, structured data, content, local, ecommerce, international and AI search visibility."
     }
   ],
-  "description": "Reusable SEO, AEO and GEO skills."
+  "description": "Open-source SEO, AEO and GEO skills for Claude Code."
 }

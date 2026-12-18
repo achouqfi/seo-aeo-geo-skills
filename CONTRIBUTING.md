@@ -11,9 +11,9 @@ Use the issue templates for bugs and feature requests. Include the skill name, a
 ## Local setup
 
 1. Fork and clone the repository, then create a branch for your change.
-2. Edit the relevant skill under `skills/`. Keep its folder name and frontmatter name identical.
+2. Edit the relevant skill under `skills/`. Keep its folder name and frontmatter name identical. For a new skill, add it to the README catalog, update the skill count and bump the version in `.claude-plugin/plugin.json`.
 3. Run `python3 -m unittest discover -s tests -v` from the root. If Claude Code is installed, also run `claude plugin validate .`.
-4. Test the skill with a realistic prompt when changing its behavior. Include the prompt and a summary of the result in your pull request.
+4. Try your change in a real agent: `python3 install.py /path/to/test-project --force` installs your working copy. Test the skill with a realistic prompt when changing its behavior, and include the prompt and a summary of the result in your pull request.
 5. Open a pull request describing the change and linking any relevant issue.
 
 ## Skill guidelines

@@ -29,4 +29,23 @@ Return:
 
 Severity: **Critical** means a confirmed issue blocks crawling or indexing broadly; **High** means a confirmed issue materially harms important pages; **Medium** means a meaningful improvement; **Low** means a minor opportunity. Use **Unknown** when evidence is insufficient. Do not assign numeric scores unless a defined rubric and enough evidence are available.
 
-Do not edit or publish changes during an audit. Use `/improve` (Claude Code) or `$improve` (Codex) when the user wants implementation.
+## Go deeper with specialist skills
+
+When one of these skills is installed and an area needs more depth, follow it for that area:
+
+| Area | Skill |
+| --- | --- |
+| Crawling, indexing, redirects, canonicals, rendering | `technical-seo` |
+| LCP, INP and CLS | `core-web-vitals` |
+| A single page's title, content and links | `on-page-seo` |
+| Head metadata and social previews | `meta-tags` |
+| Sitemaps and robots.txt | `sitemap-robots` |
+| Structured data | `schema-jsonld-generator` |
+| Images | `image-seo` |
+| Internal links and orphan pages | `internal-linking` |
+| AI search crawlers and citations | `ai-search-visibility` |
+| Search Console exports | `search-console-analysis` |
+| Local, ecommerce, international or programmatic sites | `local-seo`, `ecommerce-seo`, `international-seo`, `programmatic-seo` |
+| Backlinks | `backlink-review` |
+
+Do not edit or publish changes during an audit. Use `/improve` (Claude Code) or `$improve` (Codex) when the user wants implementation, and `/report` or `$report` for a stakeholder report.

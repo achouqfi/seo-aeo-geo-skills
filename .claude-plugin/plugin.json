@@ -1,8 +1,12 @@
 {
   "name": "seo-aeo-geo-skills",
-  "version": "1.0.0",
-  "description": "SEO, answer engine and generative search optimization skills.",
+  "version": "1.1.0",
+  "description": "27 skills for SEO, answer engine optimization (AEO) and generative engine optimization (GEO): technical SEO, Core Web Vitals, metadata, structured data, content, local, ecommerce, international and AI search visibility.",
   "author": {
     "name": "SEO AEO GEO Skills contributors"
-  }
+  },
+  "homepage": "https://github.com/achouqfi/seo-aeo-geo-skills",
+  "repository": "https://github.com/achouqfi/seo-aeo-geo-skills",
+  "license": "MIT",
+  "keywords": ["seo", "aeo", "geo", "technical-seo", "core-web-vitals", "structured-data", "ai-search", "local-seo", "ecommerce-seo"]
 }

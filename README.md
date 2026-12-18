@@ -1,107 +1,177 @@
 # SEO AEO GEO Skills
 
-Open-source agent skills for **SEO audits, answer engine optimization (AEO), generative engine optimization (GEO), and Schema.org JSON-LD**. Use the skills with Codex, Claude Code, or other agents that support the Agent Skills format.
+[![Validate repository](https://github.com/achouqfi/seo-aeo-geo-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/achouqfi/seo-aeo-geo-skills/actions/workflows/validate.yml)
 
-[Contribute](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) · [MIT license](LICENSE)
+27 open-source agent skills for **SEO**, **answer engine optimization (AEO)** and **generative engine optimization (GEO)**: technical audits, Core Web Vitals, metadata, structured data, content, local, ecommerce, international and AI search visibility. They work in Claude Code, Codex and other agents that support [Agent Skills](https://agentskills.io/specification).
 
-## Skill catalog
+[Install](#install) · [Use](#use) · [Skills](#skills) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-| Skill | What it produces |
-| --- | --- |
-| [seo-aeo-geo-audit](skills/seo-aeo-geo-audit/SKILL.md) | Evidence-based technical, content, structured data and crawler audit with prioritized fixes |
-| [content-aeo-geo-optimizer](skills/content-aeo-geo-optimizer/SKILL.md) | Answer-first article drafts and revisions with source checks |
-| [schema-jsonld-generator](skills/schema-jsonld-generator/SKILL.md) | Organization, Article, FAQPage and Product JSON-LD with validation guidance |
-| [topic-cluster-planner](skills/topic-cluster-planner/SKILL.md) | Pillar and supporting page maps with search intent and internal links |
-| [audit](skills/audit/SKILL.md) | `/audit` review for technical SEO, AEO and GEO issues |
-| [report](skills/report/SKILL.md) | `/report` stakeholder reports from audit findings and evidence |
-| [improve](skills/improve/SKILL.md) | `/improve` implementation of requested SEO, AEO and GEO fixes |
+## Install
 
-## Quick start
+### One command, any agent
 
-### Codex
-
-Clone this repository, then copy the desired skill folders into your project's discovery directory. Replace `/path/to/your-project` with your project path.
+Needs Node.js 22.20 or newer.
 
 ```sh
-git clone https://github.com/achouqfi/seo-aeo-geo-skills.git
-cd seo-aeo-geo-skills
-mkdir -p /path/to/your-project/.agents/skills
-cp -R skills/* /path/to/your-project/.agents/skills/
+npx skills add achouqfi/seo-aeo-geo-skills
 ```
 
-For personal use, copy the folders into `~/.agents/skills/`. Avoid duplicate skill names in discovery locations. Restart Codex if changes do not appear.
-
-### Install project commands in Codex and Claude Code
-
-To add the three project commands to both tools, run this from the cloned skills repository:
+It asks which skills and agents to set up. To install every skill for Claude Code and Codex without questions:
 
 ```sh
-python3 scripts/install_project_skills.py /path/to/your-project
+npx skills add achouqfi/seo-aeo-geo-skills -a claude-code -a codex --skill '*' -y
 ```
 
-The installer adds the skills to `.agents/skills/` for Codex and `.claude/skills/` for Claude Code. It stops if any destination already exists; review those files first, or pass `--force` to update matching skill files.
+Add `-g` to install for your user account instead of the current project. Run `npx skills update` later to get new versions.
 
-For the current project, you can run the installer with `.` as the path:
+### Claude Code plugin
 
-```sh
-python3 /path/to/seo-aeo-geo-skills/scripts/install_project_skills.py .
-```
-
-In Claude Code, invoke `/audit`, `/report`, or `/improve`. In Codex, invoke `$audit`, `$report`, or `$improve`, or open `/skills` and select a skill. Codex does not document arbitrary project skill names as standalone slash commands; typing `/audit` is not a portable Codex invocation. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills) and [Codex skills guide](https://learn.chatgpt.com/docs/build-skills).
-
-If you install the Claude Code plugin instead, its skills are namespaced by the plugin name, for example `/seo-aeo-geo-skills:audit`. The project installer above provides the short names.
-
-### Claude Code
-
-From a Claude Code session, add the marketplace from GitHub and install the plugin.
+In a Claude Code session:
 
 ```text
 /plugin marketplace add achouqfi/seo-aeo-geo-skills
 /plugin install seo-aeo-geo-skills@seo-aeo-geo-skills
 ```
 
-To use a local clone instead, run `/plugin marketplace add /absolute/path/to/seo-aeo-geo-skills`. For a temporary session, run `claude --plugin-dir /absolute/path/to/seo-aeo-geo-skills`.
+Plugin skills are namespaced, for example `/seo-aeo-geo-skills:audit`.
 
-## Example prompts
+### Without Node.js
 
-- Audit https://example.com for indexing blockers. Include evidence, coverage and prioritized fixes.
-- Rewrite this article to answer the main question early and preserve its citations.
-- Generate Article and Organization JSON-LD using the verified details I provide.
-- Plan a homemade bread topic cluster using these existing URLs. Include intent and internal links.
+Needs Python 3.9 or newer.
 
-The skills provide guidance and drafts. Live changes require authorization. Search rankings, rich results and AI citations are not guaranteed.
+```sh
+git clone https://github.com/achouqfi/seo-aeo-geo-skills.git
+python3 seo-aeo-geo-skills/install.py --global
+```
+
+This installs every skill for Claude Code (`~/.claude/skills`) and Codex (`~/.agents/skills`). To install into one project instead, give its folder: `python3 seo-aeo-geo-skills/install.py ~/code/my-site`.
+
+| Option | Effect |
+| --- | --- |
+| `--agent claude` or `--agent codex` | Install for one agent only |
+| `--skill audit --skill local-seo` | Install only the named skills |
+| `--list` | Show every skill and what it does |
+| `--force` | Replace installed copies, for example after `git pull` |
+| `--uninstall` | Remove the selected skills |
+
+Restart your agent if new skills don't appear.
+
+## Use
+
+Ask in plain language, such as "why isn't this page indexed?", and the agent picks the matching skill from its description. You can also call a skill by name:
+
+| Task | Claude Code | Codex |
+| --- | --- | --- |
+| Find and prioritize issues | `/audit https://example.com` | `$audit https://example.com` |
+| Fix issues in your project | `/improve` | `$improve` |
+| Write a stakeholder report | `/report` | `$report` |
+| Any other skill | `/technical-seo`, `/local-seo` … | `$technical-seo`, `$local-seo` … |
+
+Example prompts:
+
+- Audit `https://example.com` for indexing blockers, with evidence and prioritized fixes.
+- Our product pages fail LCP on mobile. Find the cause in this Next.js project and fix it.
+- Analyze this Search Console export and list the pages closest to page one.
+- Add hreflang for our French and German pages and check the return links.
+- Which AI crawlers can reach our site, and should we block any of them?
+- Plan the redirect map for moving the blog from `/news/` to `/blog/`.
+
+## Skills
+
+### Start here
+
+| Skill | What it does |
+| --- | --- |
+| [audit](skills/audit/SKILL.md) | `/audit`: finds and prioritizes SEO, AEO and GEO issues with evidence |
+| [improve](skills/improve/SKILL.md) | `/improve`: implements requested fixes in your project |
+| [report](skills/report/SKILL.md) | `/report`: turns findings into a clear stakeholder report |
+| [seo-strategy](skills/seo-strategy/SKILL.md) | Builds a prioritized roadmap from goals, site type and data |
+| [seo-aeo-geo-audit](skills/seo-aeo-geo-audit/SKILL.md) | Runs a full checklist audit with a scoped score and coverage |
+
+### Technical SEO
+
+| Skill | What it does |
+| --- | --- |
+| [technical-seo](skills/technical-seo/SKILL.md) | Crawling, indexing, rendering, redirects, canonicals, duplicate URLs and mobile parity |
+| [core-web-vitals](skills/core-web-vitals/SKILL.md) | Diagnoses and fixes LCP, INP and CLS, field data first |
+| [sitemap-robots](skills/sitemap-robots/SKILL.md) | XML sitemaps and robots.txt rules for search and AI crawlers |
+| [site-migration](skills/site-migration/SKILL.md) | Redirect maps and checks for domain, URL and platform moves |
+
+### Pages and content
+
+| Skill | What it does |
+| --- | --- |
+| [on-page-seo](skills/on-page-seo/SKILL.md) | Reviews one page's title, description, headings, content and links |
+| [meta-tags](skills/meta-tags/SKILL.md) | Head metadata and social previews, in HTML or your framework |
+| [content-brief](skills/content-brief/SKILL.md) | Writer-ready brief: intent, angle, outline, sources and links |
+| [content-audit](skills/content-audit/SKILL.md) | Keep, update, merge, redirect or remove decisions for existing pages |
+| [internal-linking](skills/internal-linking/SKILL.md) | Orphan pages, click depth, anchors and a contextual link plan |
+| [image-seo](skills/image-seo/SKILL.md) | Alt text, formats, responsive images, lazy loading and image sitemaps |
+
+### Research and data
+
+| Skill | What it does |
+| --- | --- |
+| [keyword-research](skills/keyword-research/SKILL.md) | Groups and prioritizes queries by intent, without invented volumes |
+| [topic-cluster-planner](skills/topic-cluster-planner/SKILL.md) | Pillar and supporting page maps with intent and internal links |
+| [competitor-analysis](skills/competitor-analysis/SKILL.md) | Content, format and technical gaps against ranking sites |
+| [search-console-analysis](skills/search-console-analysis/SKILL.md) | Quick wins, low CTR, declines and indexing issues from Search Console, with a CSV script |
+
+### Structured data
+
+| Skill | What it does |
+| --- | --- |
+| [schema-jsonld-generator](skills/schema-jsonld-generator/SKILL.md) | JSON-LD for Organization, WebSite, Article, BreadcrumbList, Product, LocalBusiness and FAQPage |
+
+### AI search (AEO and GEO)
+
+| Skill | What it does |
+| --- | --- |
+| [ai-search-visibility](skills/ai-search-visibility/SKILL.md) | Access and readiness for Google AI features, ChatGPT search, Perplexity and Claude |
+| [content-aeo-geo-optimizer](skills/content-aeo-geo-optimizer/SKILL.md) | Answer-first drafts and revisions with source checks |
+
+### Site types
+
+| Skill | What it does |
+| --- | --- |
+| [local-seo](skills/local-seo/SKILL.md) | Business Profile, location pages, consistent business details and reviews |
+| [ecommerce-seo](skills/ecommerce-seo/SKILL.md) | Product and category pages, faceted navigation and merchant listings |
+| [international-seo](skills/international-seo/SKILL.md) | URL structure, hreflang and localization |
+| [programmatic-seo](skills/programmatic-seo/SKILL.md) | Data-driven pages at scale with quality gates |
+
+### Links
+
+| Skill | What it does |
+| --- | --- |
+| [backlink-review](skills/backlink-review/SKILL.md) | Backlink exports, link reclamation, disavow decisions and ethical link earning |
+
+## How the skills work
+
+- **Evidence first.** Findings point to a URL, file, header or data row. Anything not checked is marked unknown.
+- **Official sources.** Platform rules link to Google, OpenAI, Anthropic, Perplexity, Apple and Schema.org documentation, last checked on 2026-12-18.
+- **No made-up numbers.** Skills never invent search volumes, scores, traffic, reviews or citations.
+- **You approve changes.** Skills do not publish, deploy, or change robots.txt, redirects or crawler access without your approval.
+- **No guarantees.** Rankings, rich results and AI citations are never promised.
 
 ## Repository layout
 
 ```text
-skills/                Agent skill instructions and supporting resources
-.claude-plugin/        Claude Code plugin and marketplace manifests
-.github/               GitHub Actions and contribution templates
-tests/                 Offline repository checks
+skills/          One folder per skill: SKILL.md plus optional references, assets and scripts
+install.py       Installer for Claude Code and Codex without Node.js
+.claude-plugin/  Claude Code plugin and marketplace manifests
+tests/           Offline checks, run in GitHub Actions
+docs/            Maintainer guides
 ```
 
 ## Development
-
-Python 3.9 or newer is required for the offline checks. Claude Code is optional for plugin validation.
 
 ```sh
 python3 -m unittest discover -s tests -v
 claude plugin validate .
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for adding skills, reporting issues and submitting pull requests. GitHub Actions runs the offline checks on pushes and pull requests.
-
-Repository maintainers can use the [GitHub settings guide](docs/github-settings.md) for the suggested description and search topics.
-
-## Documentation
-
-- [Agent Skills specification](https://agentskills.io/specification)
-- [Codex skills](https://learn.chatgpt.com/docs/build-skills)
-- [Claude marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace)
-- [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
-- [Schema.org](https://schema.org/)
-- [OpenAI crawler guidance](https://developers.openai.com/api/docs/bots)
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add or change a skill. Maintainers can find repository settings in [docs/github-settings.md](docs/github-settings.md).
 
 ## License
 
-Released under the [MIT license](LICENSE).
+[MIT](LICENSE)

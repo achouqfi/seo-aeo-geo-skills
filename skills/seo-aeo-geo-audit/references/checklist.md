@@ -28,7 +28,7 @@ Score = earned points / (2 × assessed checks). Coverage = assessed checks / app
 
 ## Crawler review
 
-Check current official operator documentation for user agents and behavior. Examples include Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, Claude-SearchBot and ClaudeBot. Record each bot's purpose and evaluate matching robots.txt groups and paths. Check CDN/WAF responses and logs when available.
+Check current official operator documentation for user agents and behavior. Examples include Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, Claude-SearchBot, ClaudeBot, PerplexityBot and Applebot. Record each bot's purpose and evaluate matching robots.txt groups and paths. Check CDN/WAF responses and logs when available.
 
 Robots directives control crawling according to each operator's behavior. A blocked URL can still be indexed from links. A noindex directive must be accessible to the crawler to be observed. Access does not guarantee indexing or citation. Do not change training access without owner authorization.
 
