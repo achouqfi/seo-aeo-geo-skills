@@ -12,7 +12,7 @@ AI search features mostly draw on the same foundations as classic search: pages 
 1. **Check eligibility per platform.** Use the [AI crawler reference](references/ai-crawlers.md).
    - **Google AI Overviews and AI Mode:** a page must be indexed and eligible to show with a snippet, and the site must be included in Search generative AI features in Search Console. No special markup, AI text files or Markdown copies are needed.
    - **ChatGPT search:** sites that block `OAI-SearchBot` are not shown in ChatGPT search answers.
-   - **Perplexity, Claude and Apple:** each runs a search crawler separate from its training controls.
+   - **Perplexity, Claude and Apple:** allow the search crawlers `PerplexityBot`, `Claude-SearchBot` and `Applebot`. Claude and Apple have separate controls for training (`ClaudeBot`, `Applebot-Extended`).
 2. **Audit access.** Read robots.txt per user agent, check CDN or firewall bot rules, and look for the bots in server logs. Verify suspicious traffic against the operator's published IP ranges where offered.
 3. **Review content readiness.**
    - Answer likely questions directly, near the top of the relevant section, with specifics.

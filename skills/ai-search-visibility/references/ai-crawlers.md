@@ -12,7 +12,7 @@ Checked against each operator's documentation on 2026-12-18. Names and behavior 
 | Anthropic | `Claude-SearchBot` | Search result quality for Claude users | Followed; supports `Crawl-delay` | [Anthropic crawlers](https://support.claude.com/en/articles/8896518) |
 | Anthropic | `ClaudeBot` | Collecting content that may be used for training | Followed; supports `Crawl-delay` | [Anthropic crawlers](https://support.claude.com/en/articles/8896518) |
 | Anthropic | `Claude-User` | Pages visited because a user asked | Followed | [Anthropic crawlers](https://support.claude.com/en/articles/8896518) |
-| Perplexity | `PerplexityBot` | Surfacing and linking sites in Perplexity results; not for training foundation models | Followed; changes can take up to 24 hours | [Perplexity crawlers](https://docs.perplexity.ai/guides/bots) |
+| Perplexity | `PerplexityBot` | Surfacing and linking sites in Perplexity results; not for training foundation models | Manage access in robots.txt; changes can take up to 24 hours | [Perplexity crawlers](https://docs.perplexity.ai/guides/bots) |
 | Perplexity | `Perplexity-User` | Pages fetched because a user asked | Generally ignores robots.txt | [Perplexity crawlers](https://docs.perplexity.ai/guides/bots) |
 | Apple | `Applebot` | Search in Spotlight, Siri and Safari | Followed | [Applebot](https://support.apple.com/en-us/119829) |
 | Apple | `Applebot-Extended` | Control token for training Apple's foundation models; does not crawl | Blocking it does not remove pages from Apple search | [Applebot](https://support.apple.com/en-us/119829) |
